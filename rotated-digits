@@ -1,0 +1,35 @@
+class Solution {
+public:
+
+    int  good(int y){
+      bool changed =false;
+         while(y!=0){
+            int x=y%10;
+            if(x==3||x==4||x==7){
+                return false ;
+            }
+             if(x==2|| x==5||x==6||x==9){
+                 changed=true;
+            }
+            
+
+            y=y/10;
+            
+        
+           }
+           
+   return changed;
+    }
+
+    int rotatedDigits(int n) {
+        int count=0;
+
+        for(int i=1;i<=n;i++){
+             if(good(i)){
+                count++;
+             }
+          
+        }
+        return count;
+    }
+};
